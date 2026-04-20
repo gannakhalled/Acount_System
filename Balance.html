@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balance Sheet — LedgerPro</title>
+    <link rel="stylesheet" href="acc.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="sidebar">
+        <a href="index.html" class="brand"><i class="fas fa-landmark"></i> Ledger<span>Pro</span></a>
+        <a href="index.html" class="nav-link"><i class="fas fa-pen-nib"></i> Journal Entry</a>
+        <a href="Trial Balance.html" class="nav-link"><i class="fas fa-balance-scale"></i> Trial Balance</a>
+        <a href="Income Statement.html" class="nav-link"><i class="fas fa-chart-line"></i> Income Statement</a>
+        <a href="Balance.html" class="nav-link active"><i class="fas fa-file-invoice-dollar"></i> Balance Sheet</a>
+        <a href="Accounts.html" class="nav-link"><i class="fas fa-list-ol"></i> Chart of Accounts</a>
+    </nav>
+
+    <div class="main-content">
+
+        <div class="dashboard-header">
+            <div>
+                <span class="page-eyebrow">Financial Position</span>
+                <h1 class="page-title">Balance Sheet</h1>
+                <p class="page-subtitle">Snapshot of assets, liabilities, and owner's equity</p>
+            </div>
+            <div>
+                <button class="btn-outline" onclick="window.print()"><i class="fas fa-print"></i> Print</button>
+            </div>
+        </div>
+
+        <!-- Three-column summary -->
+        <div class="bs-summary-card" style="margin-bottom:28px;">
+            <div style="display:flex; gap:1px; background:var(--border); border-radius:var(--radius); overflow:hidden;">
+
+                <!-- Assets -->
+                <div class="bs-metric" style="background:var(--green-pale);">
+                    <div class="bs-metric-label" style="color:var(--green);">
+                        <i class="fas fa-building" style="margin-right:6px;"></i>Total Assets
+                    </div>
+                    <div class="bs-metric-value" style="color:var(--green);" id="totAst">$0.00</div>
+                </div>
+
+                <!-- Divider label -->
+                <div style="display:flex; align-items:center; justify-content:center; background:var(--surface-2); padding:0 20px; font-size:22px; color:var(--border);">=</div>
+
+                <!-- Liabilities & Equity combined -->
+                <div class="bs-metric" style="background:var(--red-pale);">
+                    <div class="bs-metric-label" style="color:var(--red);">
+                        <i class="fas fa-file-contract" style="margin-right:6px;"></i>Liabilities &amp; Equity
+                    </div>
+                    <div class="bs-metric-value" style="color:var(--red);" id="totLiab">$0.00</div>
+                </div>
+                <!-- hidden span to keep JS compatibility -->
+                <span id="totEq" style="display:none;">$0.00</span>
+
+            </div>
+
+            <!-- Balance status -->
+            <div style="margin-top:24px; display:flex; justify-content:center; align-items:center; gap:16px; flex-wrap:wrap;">
+                <div id="bsStatusBadge" class="bs-status-badge bs-status-balanced">
+                    <i class="fas fa-circle-check"></i> <span id="bsStatusText">Balanced</span>
+                </div>
+                <div style="font-size:12px; color:var(--ink-muted);">
+                    Assets <span id="bsEqCheck" style="font-family:'DM Mono',monospace; color:var(--ink); font-weight:600;">= Liabilities + Equity</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Equation breakdown -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+
+            <div class="glass-card">
+                <h3><i class="fas fa-building"></i> Assets</h3>
+                <div id="bsAssets" style="min-height:80px;"></div>
+                <div class="stat-box stat-box-green" style="margin-top:16px;">
+                    <span class="stat-label">Total Assets</span>
+                    <span class="stat-val" id="totAstBottom">$0.00</span>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <h3 style="color:var(--red) !important;"><i class="fas fa-file-contract" style="color:var(--red) !important;"></i> Liabilities &amp; Owner's Equity</h3>
+                <div id="bsLiab" style="min-height:40px;"></div>
+                <div id="bsEq" style="min-height:40px;"></div>
+                <div class="stat-box stat-box-red" style="margin-top:16px;">
+                    <span class="stat-label">Total Liabilities &amp; Equity</span>
+                    <span class="stat-val" id="totLiabBottom">$0.00</span>
+                </div>
+                <!-- hidden spans to keep JS compatibility -->
+                <span id="totEqBottom" style="display:none;">$0.00</span>
+            </div>
+
+        </div>
+
+        <div class="watermark">LedgerPro · Confidential Financial Data</div>
+    </div>
+
+    <script src="acc.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trial Balance — LedgerPro</title>
+    <link rel="stylesheet" href="acc.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .editable-input { width:100%; border:1px dashed var(--border) !important; background:transparent !important; font-weight:600; text-align:right; color:inherit; padding:5px 7px; border-radius:5px; transition:0.2s; font-size:12px; font-family:'DM Mono',monospace; }
+        .editable-input:focus { background:var(--surface) !important; border-color:var(--gold) !important; border-style:solid !important; outline:none; box-shadow:0 0 0 3px rgba(184,134,11,0.12); }
+        .table-amount { font-family:'DM Mono',monospace; font-size:12px; font-weight:600; text-align:right; }
+        .data-table th { padding:10px 12px !important; }
+        .data-table td { padding:10px 12px !important; }
+        .tree-parent td { background:var(--surface-3) !important; font-weight:700; }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <a href="index.html" class="brand"><i class="fas fa-landmark"></i> Ledger<span>Pro</span></a>
+        <a href="index.html" class="nav-link"><i class="fas fa-pen-nib"></i> Journal Entry</a>
+        <a href="Trial Balance.html" class="nav-link active"><i class="fas fa-balance-scale"></i> Trial Balance</a>
+        <a href="Income Statement.html" class="nav-link"><i class="fas fa-chart-line"></i> Income Statement</a>
+        <a href="Balance.html" class="nav-link"><i class="fas fa-file-invoice-dollar"></i> Balance Sheet</a>
+        <a href="Accounts.html" class="nav-link"><i class="fas fa-list-ol"></i> Chart of Accounts</a>
+    </nav>
+
+    <div class="main-content">
+
+        <div class="dashboard-header">
+            <div>
+                <span class="page-eyebrow">Comprehensive Report</span>
+                <h1 class="page-title">Extended Trial Balance</h1>
+                <p class="page-subtitle">Opening balances, movements, and closing positions</p>
+            </div>
+            <div>
+                <button class="btn-outline" onclick="window.print()"><i class="fas fa-print"></i> Print</button>
+            </div>
+        </div>
+
+        <div class="glass-card" style="padding:0 !important; overflow-x:auto;">
+            <table class="data-table" style="min-width:1200px;">
+                <thead>
+                    <tr>
+                        <th rowspan="2" style="width:8%; text-align:left;">Code</th>
+                        <th rowspan="2" style="width:22%; text-align:left;">Account Name</th>
+                        <th colspan="2" style="text-align:center; background:var(--blue-pale) !important; color:var(--blue) !important;">Beginning of Year</th>
+                        <th colspan="2" style="text-align:center; background:var(--gold-pale) !important; color:var(--gold) !important;">Movement</th>
+                        <th colspan="2" style="text-align:center; background:var(--green-pale) !important; color:var(--green) !important;">Trial by Totals</th>
+                        <th colspan="2" style="text-align:center; background:var(--red-pale) !important; color:var(--red) !important;">Trial by Balances</th>
+                    </tr>
+                    <tr>
+                        <th style="width:9%; text-align:right; color:var(--green) !important;">Debit</th>
+                        <th style="width:9%; text-align:right; color:var(--red) !important;">Credit</th>
+                        <th style="width:9%; text-align:right; color:var(--green) !important;">Debit</th>
+                        <th style="width:9%; text-align:right; color:var(--red) !important;">Credit</th>
+                        <th style="width:9%; text-align:right; color:var(--green) !important;">Debit</th>
+                        <th style="width:9%; text-align:right; color:var(--red) !important;">Credit</th>
+                        <th style="width:9%; text-align:right; color:var(--green) !important;">Debit</th>
+                        <th style="width:9%; text-align:right; color:var(--red) !important;">Credit</th>
+                    </tr>
+                </thead>
+                <tbody id="trialBody"></tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="2" style="text-align:left; font-weight:800; letter-spacing:1px;">TOTALS</td>
+                        <td id="f-begD" class="table-amount">$0.00</td>
+                        <td id="f-begC" class="table-amount">$0.00</td>
+                        <td id="f-movD" class="table-amount">$0.00</td>
+                        <td id="f-movC" class="table-amount">$0.00</td>
+                        <td id="f-totD" class="table-amount">$0.00</td>
+                        <td id="f-totC" class="table-amount">$0.00</td>
+                        <td id="f-balD" class="table-amount" style="color:#6ee7b7;">$0.00</td>
+                        <td id="f-balC" class="table-amount" style="color:#fca5a5;">$0.00</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+    </div>
+
+    <div id="ledgerModal" class="modal-overlay">
+    </div>
+
+    <script src="acc.js"></script>
+</body>
+</html>

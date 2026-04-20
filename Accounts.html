@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chart of Accounts — LedgerPro</title>
+    <link rel="stylesheet" href="acc.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="sidebar">
+        <a href="index.html" class="brand"><i class="fas fa-landmark"></i> Ledger<span>Pro</span></a>
+        <a href="index.html" class="nav-link"><i class="fas fa-pen-nib"></i> Journal Entry</a>
+        <a href="Trial Balance.html" class="nav-link"><i class="fas fa-balance-scale"></i> Trial Balance</a>
+        <a href="Income Statement.html" class="nav-link"><i class="fas fa-chart-line"></i> Income Statement</a>
+        <a href="Balance.html" class="nav-link"><i class="fas fa-file-invoice-dollar"></i> Balance Sheet</a>
+        <a href="Accounts.html" class="nav-link active"><i class="fas fa-list-ol"></i> Chart of Accounts</a>
+    </nav>
+
+    <div class="main-content">
+
+        <div class="dashboard-header">
+            <div>
+                <span class="page-eyebrow">System Configuration</span>
+                <h1 class="page-title">Chart of Accounts</h1>
+                <p class="page-subtitle">Manage account codes, names, and hierarchy</p>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <h3><i class="fas fa-plus-circle"></i> Add / Edit Account</h3>
+            <div style="display:flex; gap:14px; margin-bottom:20px; flex-wrap:wrap;">
+                <div style="flex:1; min-width:130px;">
+                    <label>Account Code</label>
+                    <input type="text" id="accCode" class="form-input" placeholder="e.g. 101001">
+                </div>
+                <div style="flex:2; min-width:200px;">
+                    <label>Account Name</label>
+                    <input type="text" id="accName" class="form-input" placeholder="Full account name">
+                </div>
+                <div style="flex:1; min-width:160px;">
+                    <label>Account Type</label>
+                    <select id="accType" class="form-input">
+                        <option value="ASSET">Asset</option>
+                        <option value="LIABILITY">Liability</option>
+                        <option value="EQUITY">Equity</option>
+                        <option value="REVENUE">Revenue</option>
+                        <option value="EXPENSE">Expense</option>
+                    </select>
+                </div>
+            </div>
+            <input type="hidden" id="opDebit" value="0">
+            <input type="hidden" id="opCredit" value="0">
+            <button class="btn-save" onclick="saveAccount()"><i class="fas fa-save"></i> Save Account</button>
+        </div>
+
+        <div class="import-bar">
+            <input type="file" id="csvFileInput" accept=".csv">
+            <button class="btn-import" onclick="processCSV()"><i class="fas fa-file-import"></i> Import CSV</button>
+        </div>
+
+        <div class="glass-card" style="padding:0 !important; overflow:hidden;">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th style="width:16%; text-align:left;">Code</th>
+                        <th style="text-align:left;">Account Name</th>
+                        <th style="width:16%;">Type</th>
+                        <th style="width:22%; text-align:center;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="accountsBody"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script src="acc.js"></script>
+</body>
+</html>

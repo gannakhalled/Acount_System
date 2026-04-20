@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Income Statement — LedgerPro</title>
+    <link rel="stylesheet" href="acc.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="sidebar">
+        <a href="index.html" class="brand"><i class="fas fa-landmark"></i> Ledger<span>Pro</span></a>
+        <a href="index.html" class="nav-link"><i class="fas fa-pen-nib"></i> Journal Entry</a>
+        <a href="Trial Balance.html" class="nav-link"><i class="fas fa-balance-scale"></i> Trial Balance</a>
+        <a href="Income Statement.html" class="nav-link active"><i class="fas fa-chart-line"></i> Income Statement</a>
+        <a href="Balance.html" class="nav-link"><i class="fas fa-file-invoice-dollar"></i> Balance Sheet</a>
+        <a href="Accounts.html" class="nav-link"><i class="fas fa-list-ol"></i> Chart of Accounts</a>
+    </nav>
+
+    <div class="main-content">
+
+        <div class="dashboard-header">
+            <div>
+                <span class="page-eyebrow">Performance Report</span>
+                <h1 class="page-title">Income Statement</h1>
+                <p class="page-subtitle">For the period ended today</p>
+            </div>
+            <div>
+                <button class="btn-outline" onclick="window.print()"><i class="fas fa-print"></i> Print</button>
+            </div>
+        </div>
+
+        <div class="glass-card" style="max-width:680px; margin:0 auto;">
+
+            <h3><i class="fas fa-arrow-trend-up"></i> Operating Revenues</h3>
+            <div id="incRev"></div>
+            <div class="stat-box stat-box-green" style="margin-top:14px;">
+                <span class="stat-label">Total Revenues</span>
+                <span class="stat-val" id="totRev">$0.00</span>
+            </div>
+
+            <div style="height:32px;"></div>
+
+            <h3 style="color:var(--red) !important;"><i class="fas fa-receipt" style="color:var(--red) !important;"></i> Operating Expenses</h3>
+            <div id="incExp"></div>
+            <div class="stat-box stat-box-red" style="margin-top:14px;">
+                <span class="stat-label">Total Expenses</span>
+                <span class="stat-val" id="totExp">$0.00</span>
+            </div>
+
+            <div style="margin-top:32px; padding:30px 28px; background:var(--ink); border-radius:var(--radius-lg); display:flex; justify-content:space-between; align-items:center; box-shadow:var(--shadow-lg);">
+                <div>
+                    <div style="font-size:10px; letter-spacing:3px; text-transform:uppercase; color:rgba(255,255,255,0.45); margin-bottom:6px;">Bottom Line</div>
+                    <div style="font-family:'DM Serif Display',serif; font-size:22px; color:#fff; font-weight:400;">Net Income</div>
+                </div>
+                <div id="netInc" style="font-family:'DM Serif Display',serif; font-size:40px; color:#fff; font-weight:400;">$0.00</div>
+            </div>
+
+        </div>
+
+        <div class="watermark">LedgerPro · Confidential Financial Data</div>
+    </div>
+
+    <script src="acc.js"></script>
+</body>
+</html>
